@@ -1,0 +1,17 @@
+[
+  {
+    "plik": "pkd2025.pdf",
+    "url": "https://klasyfikacje.stat.gov.pl/static/pkd_25/pdf/KlasyfikacjaPKD2025.pdf",
+    "sha256": "c554319825d73dae093bcc4c4adeaea02b9eece5feb583d6a15e1643698c5edf"
+  },
+  {
+    "plik": "klucze.pdf",
+    "url": "https://bip.stat.gov.pl/download/gfx/bip/pl/defaultstronaopisowa/1843/1/1/klucze_powiazan_pkd_2007_pkd_2025_-01.2025.pdf",
+    "sha256": "14f263d190538d8cc1f4edeab68ad8d04e9e1ebc54c16ac90f292baa5f5ac51a"
+  },
+  {
+    "plik": "pkd2007.pdf",
+    "url": "https://klasyfikacje.stat.gov.pl/static/pkd_07/pdf/3_PKD-2007-wyjasnienia-tekst_ujednolicony_zm2017.pdf",
+    "sha256": "ce2bf80c3767750c139026b47f3b564b37d90cfb1717c6b9e4ba24ae4497ce8a"
+  }
+]

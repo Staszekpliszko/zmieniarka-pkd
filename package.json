@@ -1,0 +1,60 @@
+{
+  "name": "zmieniarka-pkd",
+  "productName": "Zmieniarka PKD",
+  "version": "1.0.1",
+  "description": "Zamienia kody PKD 2007 na PKD 2025 i odwrotnie, z opisami GUS",
+  "author": "AS LIVE MEDIA Sp. z o.o.",
+  "private": true,
+  "main": "dist-electron/main.js",
+  "scripts": {
+    "data": "tools\\data\\.venv\\Scripts\\python tools/data/fetch.py && tools\\data\\.venv\\Scripts\\python tools/data/build.py && tools\\data\\.venv\\Scripts\\python tools/data/check.py",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "build": "vite build && tsc --ignoreConfig --strict --target es2023 --module commonjs --types node --skipLibCheck --outDir dist-electron electron/main.ts electron/preload.ts",
+    "start": "npm run build && electron .",
+    "dist": "npm run typecheck && npm run lint && npm test && npm run build && electron-builder --win portable --x64"
+  },
+  "build": {
+    "appId": "com.aslivemedia.zmieniarkapkd",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "dist-electron/**/*"
+    ],
+    "electronLanguages": [
+      "pl",
+      "en-US"
+    ],
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        "portable"
+      ],
+      "signtoolOptions": {
+        "sign": "scripts/sign-azure.cjs",
+        "signingHashAlgorithms": [
+          "sha256"
+        ]
+      }
+    },
+    "portable": {
+      "artifactName": "ZmieniarkaPKD-${version}.${ext}",
+      "requestExecutionLevel": "user"
+    }
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@types/node": "22.20.8",
+    "dotenv": "18.0.10",
+    "electron": "45.8.3",
+    "electron-builder": "26.18.1",
+    "eslint": "10.17.0",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.79.0",
+    "vite": "8.4.6",
+    "vitest": "5.1.2"
+  }
+}

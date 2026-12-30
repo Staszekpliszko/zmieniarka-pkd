@@ -1,0 +1,64 @@
+{
+  "opisy07": {
+    "93.29.A": {
+      "zrodlo": "Dz.U. 2020 poz. 1249, s. 2",
+      "n": "Działalność pokojów zagadek, domów strachu, miejsc do tańczenia i w zakresie innych form rozrywki lub rekreacji organizowanych w pomieszczeniach lub w innych miejscach o zamkniętej przestrzeni",
+      "ob": [
+        [0, "Podklasa ta obejmuje:"],
+        [1, "działalność tzw. pokojów zagadek (ang. escape room),"],
+        [1, "działalność tzw. domów strachu (ang. horror house),"],
+        [1, "działalność miejsc do tańczenia (np. dyskoteki, sale taneczne),"],
+        [1, "organizowanie różnych atrakcji rozrywkowych i rekreacyjnych, takich jak: gry, pokazy, wystawy tematyczne i inne imprezy, w pomieszczeniach lub w innych miejscach o zamkniętej przestrzeni,"],
+        [1, "działalność producentów i sponsorów przedstawień na żywo, innych niż artystyczne lub sportowe, organizowane w pomieszczeniach lub w innych miejscach o zamkniętej przestrzeni."]
+      ],
+      "no": [
+        [0, "Podklasa ta nie obejmuje:"],
+        [1, "podawania napojów przez dyskoteki, sklasyfikowanego w 56.30.Z,"],
+        [1, "działalności teatralnej, operowej, baletowej, musicalowej i innych, sklasyfikowanej w 90.01.Z,"],
+        [1, "działalności grup cyrkowych, orkiestr i zespołów muzycznych, sklasyfikowanej w 90.01.Z,"],
+        [1, "działalności indywidualnych artystów, takich jak: aktorzy, tancerze, piosenkarze, lektorzy lub prezenterzy, sklasyfikowanej w 90.01.Z,"],
+        [1, "organizowania różnych atrakcji rozrywkowych i rekreacyjnych, takich jak: gry, pokazy, wystawy tematyczne i inne imprezy, poza pomieszczeniami i innymi miejscami o zamkniętej przestrzeni, sklasyfikowanego w 93.29.B,"],
+        [1, "działalności producentów i sponsorów przedstawień na żywo, innych niż artystyczne lub sportowe, organizowanych poza pomieszczeniami i innymi miejscami o zamkniętej przestrzeni, sklasyfikowanej w 93.29.B."]
+      ]
+    },
+    "93.29.B": {
+      "zrodlo": "Dz.U. 2020 poz. 1249, s. 2-3",
+      "n": "Pozostała działalność rozrywkowa i rekreacyjna, gdzie indziej niesklasyfikowana",
+      "ob": [
+        [0, "Podklasa ta obejmuje pozostałą działalność rozrywkową i rekreacyjną gdzie indziej niesklasyfikowaną (z wyłączeniem działalności wesołych miasteczek i parków rozrywki), taką jak:"],
+        [1, "eksploatacja automatów do gier zręcznościowych, nawet na monety,"],
+        [1, "działalność parków rekreacyjnych (bez zakwaterowania),"],
+        [1, "transport rekreacyjny, np. działalność przystani jachtowych,"],
+        [1, "obsługa stoków narciarskich,"],
+        [1, "wypożyczanie sprzętu rekreacyjnego stanowiącego integralną część działalności obiektu rekreacyjnego,"],
+        [1, "działalność jarmarków i widowisk o charakterze rekreacyjnym,"],
+        [1, "działalność plaż, włączając wynajmowanie przebieralni, szafek na ubrania, wypożyczanie leżaków itd.,"],
+        [1, "organizowanie różnych atrakcji rozrywkowych i rekreacyjnych, takich jak: gry, pokazy, wystawy tematyczne i inne imprezy, poza pomieszczeniami i innymi miejscami o zamkniętej przestrzeni,"],
+        [1, "działalność producentów i sponsorów przedstawień na żywo, innych niż artystyczne lub sportowe, organizowanych poza pomieszczeniami i innymi miejscami o zamkniętej przestrzeni."]
+      ],
+      "no": [
+        [0, "Podklasa ta nie obejmuje:"],
+        [1, "działalności miejsc do tańczenia (np. dyskoteki, sale taneczne), sklasyfikowanej w 93.29.A,"],
+        [1, "działalności związanej z funkcjonowaniem kolejek linowych naziemnych i nadziemnych oraz wyciągów narciarskich, sklasyfikowanej w 49.39.Z,"],
+        [1, "rejsów wycieczkowych wędkarskich, sklasyfikowanych w 50.10.Z, 50.30.Z,"],
+        [1, "wynajmowania miejsc i obiektów krótkotrwałego zakwaterowania dla gości odwiedzających lasy i parki rekreacyjne oraz wynajmowania pól namiotowych, sklasyfikowanego w 55.30.Z,"],
+        [1, "działalności kempingów, obozowisk, kempingów łowieckich i wędkarskich, sklasyfikowanej w 55.30.Z,"],
+        [1, "działalności teatralnej, operowej, baletowej, musicalowej i innych, sklasyfikowanej w 90.01.Z,"],
+        [1, "działalności grup cyrkowych, orkiestr i zespołów muzycznych, sklasyfikowanej w 90.01.Z,"],
+        [1, "działalności indywidualnych artystów, takich jak: aktorzy, tancerze, piosenkarze, lektorzy lub prezenterzy, sklasyfikowanej w 90.01.Z."]
+      ]
+    }
+  },
+  "usun07": { "93.29.Z": "zastąpione przez 93.29.A i 93.29.B, Dz.U. 2020 poz. 1249" },
+  "odwolania07": {
+    "zrodlo": "Dz.U. 2020 poz. 1249, s. 1-2",
+    "z": "93.29.Z",
+    "na": { "52.22.A": "93.29.B", "52.22.B": "93.29.B", "56.30.Z": "93.29.A", "77.21.Z": "93.29.B", "93.11.Z": "93.29.B", "93.19.Z": "93.29.B" }
+  },
+  "uwagi25": {
+    "46.89.Z": "GUS nie powiązał tego kodu z PKD 2007, ponieważ nie było możliwe przypisanie go do żadnej podklasy działu 46 PKD 2007."
+  },
+  "rozbieznosciKluczy": {
+    "61.30.Z": "Osobny plik kluczy GUS oznacza jako domyślny 61.10.A. Rozporządzenie (Dz.U. 2024 poz. 1936, s. 607 pliku PDF) wskazuje 61.10.B i ta wersja jest użyta."
+  }
+}

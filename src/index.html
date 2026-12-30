@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src data:; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="light dark">
+<title>Zmieniarka PKD</title>
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div class="pkd" id="app">
+<main class="okno">
+  <h1 class="ukryte">Zmieniarka PKD</h1>
+  <div class="szukaj">
+    <div class="pole">
+      <label class="etyk" for="q">Kod PKD <span id="q-rok">2007</span> albo słowo z nazwy</label>
+      <input id="q" type="text" maxlength="100" autocomplete="off" spellcheck="false" autofocus role="combobox" aria-controls="podp" aria-expanded="false" placeholder="np. 62.01.Z albo oprogramowanie">
+      <button class="czysc" id="czysc" type="button" hidden>Wyczyść</button>
+      <ul class="podp" id="podp" role="listbox" aria-label="Podpowiedzi" hidden></ul>
+    </div>
+    <div>
+      <span class="etyk">Kierunek</span>
+      <div class="kier" role="group" aria-label="Kierunek">
+        <button type="button" data-kier="2007" aria-pressed="true">2007 → 2025</button>
+        <button type="button" data-kier="2025" aria-pressed="false">2025 → 2007</button>
+      </div>
+    </div>
+  </div>
+  <div id="tresc"></div>
+  <div class="stopka">
+    <span>Dane: GUS, Dz.U. 2024 poz. 1936</span>
+    <span><span><kbd>Enter</kbd> wybiera</span><span><kbd>Esc</kbd> czyści</span><span><kbd>Ctrl+F</kbd> wraca do pola</span></span>
+  </div>
+  <span class="ukryte" id="glos" aria-live="polite"></span>
+</main>
+</div>
+<script type="module" src="./main.ts"></script>
+</body>
+</html>

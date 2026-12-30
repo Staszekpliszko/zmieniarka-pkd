@@ -1,0 +1,18 @@
+node_modules/
+dist/
+dist-electron/
+release/
+data/source/
+tools/data/.venv/
+__pycache__/
+
+# Azure Trusted Signing — sekrety i pobierane binaria
+.env
+.env.local
+azure.txt
+azure-credentials.txt
+*.azure.secret
+.azure/
+tools/signing/dlib/
+tools/signing/packages/
+tools/signing/nuget.exe

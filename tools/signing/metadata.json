@@ -1,0 +1,6 @@
+{
+  "Endpoint": "https://plc.codesigning.azure.net/",
+  "CodeSigningAccountName": "konduktopilot-signing",
+  "CertificateProfileName": "konduktopilot-public-trust",
+  "CorrelationId": "zmieniarka-pkd-build"
+}
