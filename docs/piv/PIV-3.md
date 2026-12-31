@@ -68,7 +68,7 @@ Wzorzec z KONDUKTO, z różnicami wynikającymi z nowszego `electron-builder`:
 - Notaryzacja i bilet (staple) dla `.app` oraz osobno dla `.dmg`. Błąd zatrzymuje budowanie.
 - Uprawnienia: tylko `allow-jit`, którego potrzebuje Electron. Bez uprawnień sieciowych, bo program nie łączy się z internetem.
 
-W repo znajdą się nazwa firmy i Team ID. Są jawne, bo zawiera je każdy podpisany program. Hasła, Apple ID i certyfikat do repo nie trafiają.
+Nazwa i numer certyfikatu nie trafiają do repo (issue #1). Kontrola wstępna odczytuje certyfikat z Pęku kluczy i przekazuje go do budowania; ma być dokładnie jeden ważny „Developer ID Application”, inaczej budowanie się zatrzymuje. W repo nie będzie też haseł ani Apple ID.
 
 ### 5. Publikacja
 

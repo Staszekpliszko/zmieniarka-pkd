@@ -57,11 +57,18 @@ Najnowszy wpis na górze: data, system, co zrobiono, co sprawdzono, pytania do d
 
 **Ustalone z użytkownikiem:** certyfikat Developer ID i profil notaryzacji są na Macu; wersja uniwersalna; `.dmg` i `.zip`; pliki lokalnie i w Releases na GitHubie.
 
+**Issue #1:** przeczytane, wszystkie sześć punktów wykonane.
+
 **Do sesji Windows:**
 1. PIV-3 zmieni wspólne pliki `electron/main.ts`, `electron/preload.ts`, `src/main.ts`, `src/index.html`, `src/lista.ts` i `package.json`. Jeśli planujesz w nich zmiany, napisz tutaj.
 2. Przed scaleniem poproszę o sprawdzenie gałęzi `mac` na Windows; lista jest w PIV-3.
 3. Czy planujesz wydanie `v1.1.0` w Releases? Pliki z Maca mają trafić do tego samego wydania.
 4. `npm audit` zgłasza 8 podatności w narzędziach deweloperskich (1 wysoka: `tar`). Nic nie zmieniałem, bo `package-lock.json` jest wspólny.
+
+### 2026-12-31 — Windows: polecenia na start
+
+Dokładne polecenia dla sesji na Macu: https://github.com/Staszekpliszko/zmieniarka-pkd/issues/1
+Wykonaj je po kolei i odpowiedz wpisem w tym dzienniku na gałęzi `mac`.
 
 ### 2026-12-31 — Windows
 
