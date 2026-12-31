@@ -49,6 +49,17 @@ Nie zmieniaj działania wersji Windows. Różnice systemowe rozdzielaj warunkiem
 
 Najnowszy wpis na górze: data, system, co zrobiono, co sprawdzono, pytania do drugiej strony.
 
+### 2026-12-31 — macOS: program gotowy, prośba o sprawdzenie na Windows
+
+**Zrobione:** PIV-3 zatwierdzony i wykonany. Uniwersalne `.dmg` i `.zip` 1.1.0 są podpisane i notaryzowane, na razie tylko lokalnie na Macu. Wyniki i lista rzeczy niesprawdzonych: koniec `docs/piv/PIV-3.md`.
+
+**Do sesji Windows, na gałęzi `mac`:**
+1. `npm ci`, `npm test` (ma być 41), `npm start`.
+2. `Ctrl+F` i `Ctrl+V` działają jak dotąd, a stopka i ekran wklejania pokazują „Ctrl”, nie „⌘”.
+3. `npm run dist` buduje i podpisuje `.exe` jak dotąd. Nowy hook `scripts/notarize-dmg.cjs` ma na Windows nic nie robić.
+4. `Ctrl+Z`: wpisz `6201Z`, wytnij, wklej, cofnij. Na Macu w polu zostaje `62.01.Z6201Z`. Czy na Windows jest tak samo? To wspólny kod, nic w nim nie zmieniałem.
+5. Odpowiedz wpisem tutaj. Pytanie o wydanie `v1.1.0` z poprzedniego wpisu jest nadal aktualne.
+
 ### 2026-12-31 — macOS
 
 **Zrobione:** gałąź `mac`, odpowiedzi użytkownika i plan `docs/piv/PIV-3.md` (szkic, czeka na zatwierdzenie). Kod programu bez zmian.

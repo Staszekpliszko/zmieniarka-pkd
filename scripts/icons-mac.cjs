@@ -24,11 +24,12 @@ const ikona = (plik) => {
   return zamien(t, 'rx="48"', `rx="${185.4 / SKALA}"`);
 };
 
+// Pasek tytułu zasłania dół tła: z 440 px widać 408.
 const TLO = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="440" viewBox="0 0 600 440">
-<rect width="600" height="440" fill="#DDEFE4"/><path d="M0 352H600V440H0Z" fill="#0B6340"/>
+<rect width="600" height="440" fill="#DDEFE4"/><path d="M0 328H600V440H0Z" fill="#0B6340"/>
 <text x="300" y="70" text-anchor="middle" font-family="Atkinson Hyperlegible Next" font-weight="700" font-size="24" fill="#13211A">Przeciągnij program do Aplikacji</text>
 <path d="M245 200H338" stroke="#0B6340" stroke-width="10"/><path d="M332 180L362 200L332 220Z" fill="#0B6340"/>
-<text x="300" y="403" text-anchor="middle" font-family="Atkinson Hyperlegible Next" font-weight="600" font-size="17" fill="#fff">PKD 2007 → PKD 2025 z opisami GUS</text></svg>`;
+<text x="300" y="374" text-anchor="middle" font-family="Atkinson Hyperlegible Next" font-weight="600" font-size="17" fill="#fff">PKD 2007 → PKD 2025 z opisami GUS</text></svg>`;
 
 async function main() {
   await app.whenReady();

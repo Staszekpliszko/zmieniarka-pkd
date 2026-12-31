@@ -14,6 +14,7 @@
     "build": "vite build && tsc --ignoreConfig --strict --target es2023 --module commonjs --types node --skipLibCheck --outDir dist-electron electron/main.ts electron/preload.ts",
     "start": "npm run build && electron .",
     "dist": "npm run typecheck && npm run lint && npm test && npm run build && electron-builder --win portable --x64",
+    "dist:mac": "node scripts/dist-mac.cjs",
     "icons:mac": "electron scripts/icons-mac.cjs"
   },
   "build": {
@@ -44,7 +45,48 @@
     "portable": {
       "artifactName": "ZmieniarkaPKD-${version}.${ext}",
       "requestExecutionLevel": "user"
-    }
+    },
+    "mac": {
+      "icon": "build/icon.icns",
+      "category": "public.app-category.business",
+      "artifactName": "ZmieniarkaPKD-${version}-mac.${ext}",
+      "target": [
+        "dmg",
+        "zip"
+      ],
+      "forceCodeSigning": true,
+      "hardenedRuntime": true,
+      "entitlements": "build/entitlements.mac.plist",
+      "entitlementsInherit": "build/entitlements.mac.plist",
+      "notarize": true,
+      "publish": null
+    },
+    "dmg": {
+      "title": "${productName} ${version}",
+      "sign": true,
+      "writeUpdateInfo": false,
+      "background": "build/background.png",
+      "window": {
+        "width": 600,
+        "height": 440
+      },
+      "iconSize": 100,
+      "iconTextSize": 12,
+      "contents": [
+        {
+          "x": 165,
+          "y": 200,
+          "type": "file"
+        },
+        {
+          "x": 435,
+          "y": 200,
+          "type": "link",
+          "path": "/Applications"
+        }
+      ]
+    },
+    "afterAllArtifactBuild": "scripts/notarize-dmg.cjs"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",

@@ -1,7 +1,7 @@
 # PIV-3: Zmieniarka PKD na macOS
 
 - Data: 2026-12-31
-- status: approved (2026-12-31, zatwierdzony przez użytkownika)
+- status: zwalidowany na macOS (2026-12-31); przed scaleniem brakuje sprawdzenia na Windows
 - Poprzednie etapy: `docs/piv/PIV-1.md`, `docs/piv/PIV-2.md`
 - Gałąź: `mac`
 
@@ -148,3 +148,18 @@ Wspólne:
 - macOS 12 i starszych
 - zmian w danych i działaniu wersji Windows
 - przerabiania `npm run data` na Maca
+
+## Wynik walidacji na macOS (2026-12-31)
+
+- PASS: 41 testów (36 dotychczasowych i 5 nowych), typecheck, lint, build
+- PASS: `.app`, `.dmg` i `.app` z `.zip` podpisane, z biletem Apple; `spctl` → `Notarized Developer ID`; `lipo` → `x86_64 arm64`; `.dmg` z atrybutem kwarantanny zaakceptowany przez `spctl`
+- PASS: klawisze wysłane do gotowego programu: `Cmd` + `A`, `C`, `X`, `V`, `F`, `W`, `Q`; lista wklejona bez kursora w polu
+- PASS: „Kopiuj tabelę” daje 5 kolumn z polskimi znakami (sprawdzone w schowku)
+- PASS: Apple Silicon oraz wersja Intel przez Rosettę; folder ze spacją i polskimi znakami; jasny i ciemny motyw; małe okno
+- PASS: brak połączeń z siecią poza lokalnym portem użytym do testu; brak haseł i Apple ID w paczce, logu budowania i repo
+- PASS: brak certyfikatu albo profilu zatrzymuje budowanie
+- PASS: `dist`, `win`, `portable`, wersje zależności, `icon.ico`, `package-lock.json` i `data/` identyczne jak na `main`
+- CZĘŚCIOWO: `Cmd+Z` cofa zwykłe pisanie, ale po wklejeniu kodu skleja tekst (`62.01.Z6201Z`). Przyczyna: wspólny kod sam ustawia wartość pola. Na Windows niesprawdzone, zapewne tak samo. Osobna decyzja.
+- NIE SPRAWDZONO: prawdziwy Mac z Intelem, macOS 13–15, kliknięcie pierwszego uruchomienia po pobraniu z internetu, instalacja w Aplikacjach, pełny ekran, przyciski „Kopiuj” i „Kopiuj wynik” na Macu, wklejanie do TextEdit i Numbers, cała część na Windows
+- Naprawione w walidacji: ucięty napis na dole okna `.dmg`, tytuł „1.1.0-universal”, zbędne pliki automatycznych aktualizacji
+- Odstępstwa: `.claude/specs/macos/` (wymaga ich `/implement`), podpisany także sam `.dmg`

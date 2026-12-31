@@ -17,4 +17,6 @@ npm start
 ```
 
 Wersję dla Windows buduje `npm run dist` (wymaga danych do podpisu, patrz `.env.example`).
-Prace nad wersją na Maca: `docs/MAC.md`.
+
+Wersję dla macOS (`.dmg` i `.zip`, Apple Silicon i Intel) buduje `npm run dist:mac`. Potrzebne są certyfikat Developer ID Application i profil `notarytool` w Pęku kluczy; bez nich budowanie się zatrzyma. Ikonę i tło okna `.dmg` odtwarza `npm run icons:mac`.
+Program na Macu wymaga macOS 13 lub nowszego. Uzgodnienia między Windows a Makiem: `docs/MAC.md`.
