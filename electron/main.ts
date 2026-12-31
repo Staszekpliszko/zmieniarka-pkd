@@ -1,4 +1,4 @@
-import { app, BrowserWindow, clipboard, ipcMain, Menu, nativeTheme, session } from 'electron';
+import { app, BrowserWindow, clipboard, ipcMain, Menu, type MenuItemConstructorOptions, nativeTheme, session } from 'electron';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 
@@ -7,6 +7,42 @@ const KATALOG = pathToFileURL(path.dirname(STRONA)).href + '/';
 const MAX_SCHOWEK = 100_000;
 
 let okno: BrowserWindow | null = null;
+
+/** Na macOS Cmd+C, Cmd+V, Cmd+A i Cmd+Q działają tylko przez menu. */
+const MENU_MAC: MenuItemConstructorOptions[] = [
+  {
+    label: 'Zmieniarka PKD',
+    submenu: [
+      { role: 'about', label: 'O programie Zmieniarka PKD' },
+      { type: 'separator' },
+      { role: 'hide', label: 'Ukryj program Zmieniarka PKD' },
+      { role: 'hideOthers', label: 'Ukryj pozostałe' },
+      { role: 'unhide', label: 'Pokaż wszystkie' },
+      { type: 'separator' },
+      { role: 'quit', label: 'Zakończ program Zmieniarka PKD' },
+    ],
+  },
+  {
+    label: 'Edycja',
+    submenu: [
+      { role: 'undo', label: 'Cofnij' },
+      { role: 'redo', label: 'Ponów' },
+      { type: 'separator' },
+      { role: 'cut', label: 'Wytnij' },
+      { role: 'copy', label: 'Kopiuj' },
+      { role: 'paste', label: 'Wklej' },
+      { role: 'selectAll', label: 'Zaznacz wszystko' },
+    ],
+  },
+  {
+    role: 'window',
+    label: 'Okno',
+    submenu: [
+      { role: 'minimize', label: 'Minimalizuj' },
+      { role: 'close', label: 'Zamknij' },
+    ],
+  },
+];
 
 function utworzOkno(): void {
   okno = new BrowserWindow({
@@ -42,7 +78,7 @@ if (!app.requestSingleInstanceLock()) {
   app.on('window-all-closed', () => app.quit());
 
   void app.whenReady().then(() => {
-    Menu.setApplicationMenu(null);
+    Menu.setApplicationMenu(process.platform === 'darwin' ? Menu.buildFromTemplate(MENU_MAC) : null);
     // Program działa w całości lokalnie: przepuszczamy tylko własne pliki.
     session.defaultSession.webRequest.onBeforeRequest((r, wynik) => {
       wynik({ cancel: !(r.url.startsWith(KATALOG) || r.url.startsWith('data:')) });

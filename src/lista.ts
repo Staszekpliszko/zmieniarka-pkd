@@ -2,6 +2,7 @@ import { poziom } from './lib/code';
 import { drugiRok, esc, przejscia, rokWpisu, znakRoku } from './lib/format';
 import type { Odczyt } from './lib/krs';
 import { nazwa, przejsciaPoziomu } from './lib/levels';
+import { napisSkrotu } from './lib/skroty';
 import type { Dane, Rok, Wpis } from './lib/types';
 
 /** Wklejony odpis; żyje tylko w pamięci okna. */
@@ -65,10 +66,10 @@ export function widokListy(d: Dane, o: Odpis): string {
   </div>`;
 }
 
-export const widokWklejania = (komunikat: string): string => `
+export const widokWklejania = (komunikat: string, mac: boolean): string => `
   <div class="start wklejanie">
     <h2><label for="odpis">Wklej listę kodów z KRS</label></h2>
-    <p>Zaznacz przedmiot działalności w odpisie, skopiuj i wklej tutaj (Ctrl+V). Możesz też wkleić cały odpis.</p>
+    <p>Zaznacz przedmiot działalności w odpisie, skopiuj i wklej tutaj (${napisSkrotu('V', mac)}). Możesz też wkleić cały odpis.</p>
     <textarea id="odpis" spellcheck="false" aria-describedby="odpis-info" placeholder="1 1 - 59, 11, Z, DZIAŁALNOŚĆ ZWIĄZANA Z…"></textarea>
     <div class="pod"><button class="btn gl" type="button" data-zamien>Zamień kody</button><button class="btn" type="button" data-anuluj>Wróć</button>
     <p id="odpis-info" role="status">${esc(komunikat)}</p></div>

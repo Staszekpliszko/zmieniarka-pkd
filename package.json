@@ -13,7 +13,8 @@
     "test": "vitest run",
     "build": "vite build && tsc --ignoreConfig --strict --target es2023 --module commonjs --types node --skipLibCheck --outDir dist-electron electron/main.ts electron/preload.ts",
     "start": "npm run build && electron .",
-    "dist": "npm run typecheck && npm run lint && npm test && npm run build && electron-builder --win portable --x64"
+    "dist": "npm run typecheck && npm run lint && npm test && npm run build && electron-builder --win portable --x64",
+    "icons:mac": "electron scripts/icons-mac.cjs"
   },
   "build": {
     "appId": "com.aslivemedia.zmieniarkapkd",

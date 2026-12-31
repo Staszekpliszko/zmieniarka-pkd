@@ -4,12 +4,13 @@ import { drugiRok, esc, listaKodow, odpowiednik, opisy, przejscia, tabelaTekst, 
 import { MAX_POZYCJI, MAX_ZNAKOW, odczytaj } from './lib/krs';
 import { nazwa, podklasy, przejsciaPoziomu } from './lib/levels';
 import { pasuje, podswietl, szukaj, trafPoziom } from './lib/search';
+import { czySzukaj, napisSkrotu } from './lib/skroty';
 import type { CelPoziomu, Dane, Opis, Pozycja, Punkt, Rok } from './lib/types';
 import { type Odpis, widoczne, widokListy, widokWklejania } from './lista';
 
 declare global {
   interface Window {
-    pkd: { kopiuj(tekst: string): Promise<boolean> };
+    pkd: { mac: boolean; kopiuj(tekst: string): Promise<boolean> };
   }
 }
 
@@ -223,7 +224,7 @@ function widokPoziomu(kod: string): string {
 function widokTresci(): string {
   if (s.kod && poziom(s.kod) !== 'podklasa') return widokPoziomu(s.kod);
   if (s.kod || s.brak) return widokTabeli();
-  if (wklejanie !== null) return widokWklejania(wklejanie);
+  if (wklejanie !== null) return widokWklejania(wklejanie, window.pkd.mac);
   return odpis ? widokListy(DANE, odpis) : widokStart();
 }
 
@@ -429,7 +430,7 @@ document.addEventListener('paste', (e) => {
   if (przyjmijTekst(e.clipboardData?.getData('text/plain') ?? '', cel.id === 'odpis')) e.preventDefault();
 });
 document.addEventListener('keydown', (e) => {
-  if (e.ctrlKey && !e.shiftKey && !e.altKey && e.key.toLowerCase() === 'f') { e.preventDefault(); doPola(); }
+  if (czySzukaj(e, window.pkd.mac)) { e.preventDefault(); doPola(); }
   if (e.key === 'Escape') {
     const f = e.target as HTMLInputElement;
     if (f.id === 'f' && f.value) { f.value = ''; f.dispatchEvent(new Event('input', { bubbles: true })); }
@@ -437,5 +438,7 @@ document.addEventListener('keydown', (e) => {
   }
 });
 
+$('k-wklej').textContent = napisSkrotu('V', window.pkd.mac);
+$('k-szukaj').textContent = napisSkrotu('F', window.pkd.mac);
 rysuj();
 doPola();

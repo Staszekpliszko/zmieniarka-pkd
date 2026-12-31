@@ -1,7 +1,7 @@
 # PIV-3: Zmieniarka PKD na macOS
 
 - Data: 2026-12-31
-- status: draft (czeka na zatwierdzenie użytkownika)
+- status: approved (2026-12-31, zatwierdzony przez użytkownika)
 - Poprzednie etapy: `docs/piv/PIV-1.md`, `docs/piv/PIV-2.md`
 - Gałąź: `mac`
 
