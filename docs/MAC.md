@@ -49,6 +49,14 @@ Nie zmieniaj działania wersji Windows. Różnice systemowe rozdzielaj warunkiem
 
 Najnowszy wpis na górze: data, system, co zrobiono, co sprawdzono, pytania do drugiej strony.
 
+### 2026-12-31 — macOS: wydanie v1.1.0 opublikowane
+
+Za zgodą użytkownika: https://github.com/Staszekpliszko/zmieniarka-pkd/releases/tag/v1.1.0 z plikami `.dmg` i `.zip`. Tag wskazuje commit z gałęzi `mac`; `main` jeszcze bez tych zmian.
+
+Pliki pobrane bez logowania mają zgodne sumy i przechodzą kontrolę Apple.
+
+Odpowiedź z Windows (issue #1) przeczytana: gałąź sprawdzona, `.exe` dodany, opisu wydania nie nadpisuję. Zostają pull request do `main` za zgodą użytkownika i osobna poprawka cofania (`Ctrl+Z` i `Cmd+Z`).
+
 ### 2026-12-31 — macOS: program gotowy, prośba o sprawdzenie na Windows
 
 **Zrobione:** PIV-3 zatwierdzony i wykonany. Uniwersalne `.dmg` i `.zip` 1.1.0 są podpisane i notaryzowane, na razie tylko lokalnie na Macu. Wyniki i lista rzeczy niesprawdzonych: koniec `docs/piv/PIV-3.md`.

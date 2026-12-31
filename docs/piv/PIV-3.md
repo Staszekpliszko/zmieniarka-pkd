@@ -1,7 +1,7 @@
 # PIV-3: Zmieniarka PKD na macOS
 
 - Data: 2026-12-31
-- status: zwalidowany na macOS (2026-12-31); przed scaleniem brakuje sprawdzenia na Windows
+- status: validated (2026-12-31; część Windows sprawdziła sesja Windows, issue #1)
 - Poprzednie etapy: `docs/piv/PIV-1.md`, `docs/piv/PIV-2.md`
 - Gałąź: `mac`
 

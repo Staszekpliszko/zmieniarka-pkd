@@ -1,9 +1,7 @@
 # Tasks: wersja na macOS (PIV-3)
 
 ## Do zrobienia
-- [ ] Sprawdzenie gałęzi `mac` na Windows
 - [ ] Pull request do `main` (za zgodą użytkownika)
-- [ ] Wydanie na GitHubie (za osobną zgodą)
 
 ## W trakcie
 (puste)
@@ -16,3 +14,5 @@
 - [x] Budowanie, podpis i notaryzacja
 - [x] README i dziennik
 - [x] /validate na macOS
+- [x] Wydanie `v1.1.0` na GitHubie
+- [x] Sprawdzenie gałęzi `mac` na Windows (sesja Windows, issue #1)
