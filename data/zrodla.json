@@ -13,5 +13,10 @@
     "plik": "pkd2007.pdf",
     "url": "https://klasyfikacje.stat.gov.pl/static/pkd_07/pdf/3_PKD-2007-wyjasnienia-tekst_ujednolicony_zm2017.pdf",
     "sha256": "ce2bf80c3767750c139026b47f3b564b37d90cfb1717c6b9e4ba24ae4497ce8a"
+  },
+  {
+    "plik": "schemat2007.pdf",
+    "url": "https://klasyfikacje.stat.gov.pl/static/pkd_07/pdf/2_PKD-2007-schemat-tekst_ujednolicony_zm2017.pdf",
+    "sha256": "46cc370de2dcfc828764b8c87359c5dde3bb09ea1afdfa3866b7405079cdf792"
   }
 ]

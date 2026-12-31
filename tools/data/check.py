@@ -56,6 +56,24 @@ teksty = [(x, p[1]) for k in (k07, k25) for x, w in k.items() for p in [[0, w["n
 teksty += [(z, t[1]) for p in (p07, p25) for z, c in p.items() for x in c for t in x[2]]
 test("Brak śmieci po odczycie PDF", [(x, t[:40]) for x, t in teksty if re.search(r"[\uf000-\uf8ff\ufffd]|\(cid:|Wyjaśnienia (do )?PKD|Dziennik Ustaw", t)], f"{len(teksty)} tekstów")
 test("Wyłączenia nie trafiły do części „Obejmuje”", [(x, p[1][:60]) for k in (k07, k25) for x, w in k.items() for p in w["ob"] if re.search(r"(^|\. )Pod\w+( ta)? .{0,25}\bnie obejmuje", p[1])])
+
+# Działy, grupy i klasy
+n07, n25 = d["n07"], d["n25"]
+lit = lambda t: norm(t).translate(str.maketrans("ąćęłńóśźż", "acelnoszz"))
+rozn = []
+for rok, k, n, p, sch, dz in (("2007", k07, n07, p07, s["s07"], s["dz07"]), ("2025", k25, n25, p25, s["s25"], s["dz25"])):
+    klasy = [x[:5] for x in k]
+    chce = {x[:2] for x in k} | {x[:4] for x in k} | {x for x in klasy if klasy.count(x) > 1}
+    test(f"PKD {rok}: komplet nazw działów, grup i klas", chce ^ set(n), f"{len(n)} nazw")
+    test(f"PKD {rok}: schemat ma te same podklasy co opisy", {x for x in sch if len(x) == 7} ^ set(k) ^ (set(popr["usun07"]) | set(popr["opisy07"]) if rok == "2007" else set()), "93.29.A i 93.29.B doszły w 2020 r." if rok == "2007" else "")
+    test(f"PKD {rok}: nazwy działów, grup i klas nie są ucięte", [(x, w) for x, w in n.items() if len(w) < 5 or URWANE.search(w)])
+    policz = {}
+    for x, c in p.items():
+        policz.setdefault(x[:2], set()).update(y[0][:2] for y in c)
+    test(f"PKD {rok}: przejścia działów wyliczone z podklas zgodne z tabelą GUS", [x for x in set(policz) | set(dz) if policz.get(x) != set(dz.get(x, {}).get("do", []))], f"{len(dz)} działów")
+    test(f"PKD {rok}: liczba odpowiedników działu zgodna z podaną przez GUS", [x for x, w in dz.items() if w["ile"] != str(len(set(w["do"])))])
+    rozn += [(rok, x, n[x], w["nz"]) for x, w in dz.items() if norm(n[x]) != norm(w["nz"])]
+    rozn += [(rok, x, sch[x], w["n"]) for x, w in k.items() if x in sch and lit(sch[x]) != lit(w["n"])]
 bez = {rok: [x for x, w in k.items() if not w["ob"] and not w["no"]] for rok, k in (("2007", k07), ("2025", k25))}
 
 ok = all(w[0] for w in wyniki)
@@ -64,11 +82,14 @@ L += [f"- {'PASS' if w[0] else 'FAIL'} — {w[1]}" + (f" ({w[2]})" if w[2] else 
 L += ["", "## Poprawki i wyjątki", ""]
 L += [f"- `{x}` (PKD 2007): opis z {w['zrodlo']}" for x, w in popr["opisy07"].items()]
 L += [f"- `{x}` (PKD 2007): {w}" for x, w in popr["usun07"].items()]
+L += [f"- `{x}` (PKD 2007): poprawiona literówka w nazwie ze schematu GUS" for x in popr["nazwy07"]]
 L += [f"- odwołania do `{popr['odwolania07']['z']}` w opisach {', '.join(popr['odwolania07']['na'])}: {popr['odwolania07']['zrodlo']}"]
 L += [f"- `{x}` (PKD 2025): {w}" for x, w in popr["uwagi25"].items()]
 L += [f"- `{x}`: {w}" for x, w in popr["rozbieznosciKluczy"].items()]
 L += ["", "## Nazwy różniące się między opisem a tabelą kluczy", "", "Program pokazuje nazwę z opisu.", ""]
 L += [f"- `{x}` PKD {r}: „{m}” / w tabeli „{n}”" for r, x, m, n in roznice] or ["- brak"]
+L += ["", "## Nazwy w schemacie różniące się od tabeli kluczy (działy) lub opisów (podklasy)", ""]
+L += [f"- `{x}` PKD {r}: „{m}” / „{o}”" for r, x, m, o in rozn] or ["- brak"]
 L += ["", "## Kody bez opisu w źródle GUS", "", "GUS podaje dla nich tylko nazwę.", ""]
 L += [f"- PKD {r} ({len(x)}): {', '.join(x)}" for r, x in bez.items()]
 (ROOT / "data" / "raport.md").write_text("\n".join(L) + "\n", encoding="utf-8")

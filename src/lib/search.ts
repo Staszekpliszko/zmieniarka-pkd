@@ -1,5 +1,5 @@
 import { jakKod, norm } from './code';
-import type { Pozycja } from './types';
+import type { Dane, Pozycja, Rok } from './types';
 
 const OGONKI: Record<string, string> = { ą: 'a', ć: 'c', ę: 'e', ł: 'l', ń: 'n', ó: 'o', ś: 's', ź: 'z', ż: 'z' };
 
@@ -29,6 +29,14 @@ export function szukaj(lista: readonly Pozycja[], t: string): Pozycja[] {
   const calosc = uprosc(t.trim());
   const ranga = (w: Pozycja) => (uprosc(w.n).includes(calosc) ? 0 : 1);
   return h.sort((a, b) => ranga(a) - ranga(b) || a.n.length - b.n.length || a.k.localeCompare(b.k));
+}
+
+/** Dział, grupa albo klasa wpisana samymi cyframi; klasa z jedną podklasą to po prostu ta podklasa. */
+export function trafPoziom(d: Dane, rok: Rok, t: string): string | null {
+  const c = norm(t);
+  if (!jakKod(t) || !/^\d{2,4}$/.test(c)) return null;
+  const kod = c.length === 2 ? c : `${c.slice(0, 2)}.${c.slice(2)}`;
+  return kod in (rok === '2007' ? d.n07 : d.n25) ? kod : null;
 }
 
 export type Kawalki = [string, string, string];

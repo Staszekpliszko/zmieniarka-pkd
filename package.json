@@ -1,7 +1,7 @@
 {
   "name": "zmieniarka-pkd",
   "productName": "Zmieniarka PKD",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "description": "Zamienia kody PKD 2007 na PKD 2025 i odwrotnie, z opisami GUS",
   "author": "AS LIVE MEDIA Sp. z o.o.",
   "private": true,

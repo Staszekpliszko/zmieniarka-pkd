@@ -221,3 +221,64 @@ details[open] summary::before{content:"−"}
 .btn.lekki.tak{background:var(--tusz);text-decoration:none}
 .podp .wiecej{display:block;cursor:default;color:var(--tusz-2);font-size:15px}
 .podp .pusto:hover,.podp .wiecej:hover{background:none}
+
+/* dział, grupa, klasa */
+.przyciski{display:flex;gap:var(--o2)}
+.podkl{display:grid;grid-template-columns:80px minmax(0,1fr);gap:var(--o2);width:100%;padding:var(--o1) 0;border:0;background:transparent;text-align:left;font-size:15px!important;line-height:1.35!important;cursor:pointer;border-radius:2px}
+.podkl .kod,.stary .podkl .kod{font-size:16px;line-height:1.3;letter-spacing:0;user-select:none;text-decoration:underline;text-underline-offset:3px}
+.podkl:hover{background:var(--pas)}
+.dom .podkl:hover{background:var(--okno)}
+.opis .podklasy li,.przejscia li{padding:0;list-style:none}
+.opis .podklasy li::before{content:none}
+.przejscia li{display:grid;grid-template-columns:minmax(0,1fr) 200px;gap:var(--o3);align-items:start;border-top:1px solid var(--linia)}
+.dokad{padding:var(--o1) 0;font-size:15px;overflow-wrap:anywhere}
+.uwaga{flex:none;padding:var(--o2) 28px;font-size:15px;background:var(--pas);border-bottom:1px solid var(--linia)}
+.wyzszy .pierwszy:not(.dom){--os:56px}
+.wyzszy .pierwszy:not(.dom) .tresc{padding-top:32px}
+
+/* lista z wklejonego tekstu */
+.glowka-l{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:var(--o3);min-height:52px;padding:6px 28px;background:var(--okno);border-bottom:1px solid var(--linia)}
+.glowka-l h2{margin-right:auto;font-size:var(--t-m);font-weight:600}
+.glowka-l .ile{font-weight:400;color:var(--tusz-2)}
+.glowka-l label{display:flex;align-items:center;gap:var(--o2);font-size:15px;cursor:pointer}
+.glowka-l input{width:18px;height:18px;margin:0;accent-color:var(--akcent)}
+.info{margin:var(--o3) 28px 0;padding:var(--o2) var(--o3);font-size:15px;background:var(--pas);border:1px solid var(--linia);border-radius:4px}
+.lista table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:15px;line-height:1.35}
+.lista th{padding:var(--o3) 28px var(--o2);text-align:left}
+.lista th:first-child{width:42%}
+.lista td{padding:var(--o2) 28px;vertical-align:top;border-top:1px solid var(--linia)}
+.lista tbody tr:nth-child(odd){background:var(--pas)}
+.lista .kod{font-size:var(--kod-s)}
+.lista .poziom{margin-right:6px;font-size:var(--t-s);color:var(--tusz-2)}
+.otworz{display:block;width:100%;padding:0;border:0;background:transparent;text-align:left;cursor:pointer;border-radius:2px}
+.otworz .kod{user-select:none;text-decoration:underline;text-underline-offset:4px}
+.otworz .n{display:block;margin-top:2px;font-size:15px;line-height:1.35}
+.otworz:hover .kod{color:var(--akcent);text-decoration-thickness:2px}
+.lista td ul{list-style:none}
+.lista td li{display:grid;grid-template-columns:104px minmax(0,1fr);gap:var(--o3);padding-bottom:var(--o1)}
+.lista td li .poziom{margin:0}
+.lista td li:has(.poziom){grid-template-columns:38px 64px minmax(0,1fr)}
+.lista td li:has(.poziom) .poziom{line-height:24px}
+.dom-l{color:var(--akcent);white-space:nowrap}
+.juz{color:var(--tusz-2)}
+.juz b{color:var(--tusz)}
+.stan{display:inline-block;margin-top:var(--o1);padding:1px 6px;font-size:var(--t-s);font-weight:600;border:1px solid var(--ramka);border-radius:2px}
+.wykreslony .otworz{text-decoration:line-through;color:var(--tusz-2)}
+.zkrs{display:flex;align-items:center;gap:var(--o4);margin-top:var(--o6);padding-top:var(--o4);border-top:1px solid var(--linia)}
+.wklejanie{display:flex;flex-direction:column}
+.wklejanie textarea{flex:1;min-height:160px;margin-top:var(--o4);padding:var(--o3);font:400 15px/1.5 var(--fk);color:inherit;background:var(--okno);border:2px solid var(--ramka);border-radius:4px;resize:none}
+.wklejanie textarea::placeholder{color:var(--tusz-2);opacity:1}
+.pod{display:flex;align-items:center;gap:var(--o3);margin-top:var(--o3);min-height:44px}
+.pod p{font-size:15px;font-weight:600}
+.start .drobne{margin-top:var(--o1);font-size:var(--t-s)}
+
+@container okno (max-width:1000px){
+  .uwaga{padding-left:20px;padding-right:20px}
+  .przejscia li{grid-template-columns:1fr;gap:0}
+  .dokad{padding-top:0}
+  .podkl{grid-template-columns:74px minmax(0,1fr)}
+  .glowka-l{padding:6px 20px}
+  .info{margin-left:20px;margin-right:20px}
+  .lista th,.lista td{padding-left:20px;padding-right:20px}
+  .zkrs{margin-top:var(--o4)}
+}

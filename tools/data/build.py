@@ -1,7 +1,7 @@
 """Buduje data/pkd.json z PDF-ów GUS (patrz fetch.py).
 
 Powiązania pochodzą z sekcji IV (2007→2025) i V (2025→2007) dokumentu PKD 2025,
-opisy z wyjaśnień do obu klasyfikacji. Osobny plik kluczy służy tylko do kontroli.
+opisy z wyjaśnień do obu klasyfikacji, nazwy działów, grup i klas ze schematów. Osobny plik kluczy służy tylko do kontroli.
 """
 import collections
 import json
@@ -98,12 +98,41 @@ def wyjasnienia(plik: str, stopka: str) -> dict:
     return wyn
 
 
-def sekcje(plik: str = "pkd2025.pdf") -> tuple[dict, dict]:
-    """Sekcje IV i V: {(z, do): {zak, ile, dom, nz, str}}.
+def schemat(plik: str, naglowek: str) -> dict:
+    """Wykaz grupowań: {kod: nazwa} dla każdego poziomu. Kody w jednym wierszu mają wspólną nazwę."""
+    wyn: dict = {}
+    with pdfplumber.open(SRC / plik) as pdf:
+        for pg in pdf.pages:
+            if naglowek not in (pg.extract_text() or "")[:60]:
+                continue
+            for tab in pg.extract_tables():
+                for r in tab:
+                    pola = [" ".join(x.split()) for x in r if x and x.strip()]
+                    kody = [x for x in pola if re.fullmatch(r"\d\d(\.\d(\d(\.[A-Z])?)?)?", x)]
+                    nazwa = [x for x in pola if x not in kody]
+                    if not nazwa or nazwa[0].lower() == "dział":
+                        continue
+                    if nazwa[0].startswith("SEKCJA"):
+                        ost = []
+                    elif kody:
+                        ost = kody
+                        for k in kody:
+                            if k in wyn:
+                                raise SystemExit(f"{plik}: powtórzony kod {k}")
+                            wyn[k] = nazwa[-1]
+                    else:  # dalszy ciąg nazwy przeciętej końcem strony
+                        for k in ost:
+                            wyn[k] = sklej(wyn[k], nazwa[-1])
+    return {k: czysc(n) for k, n in wyn.items()}
+
+
+def sekcje(plik: str = "pkd2025.pdf") -> tuple[dict, dict, dict, dict]:
+    """Sekcje IV i V: {(z, do): {zak, ile, dom, nz, str}} oraz ich wiersze działów {z: {do, ile, nz}}.
 
     Wiersz przecięty końcem strony ma dalszy ciąg w wierszu bez kodów na następnej stronie.
     """
     kier = {"IV": collections.OrderedDict(), "V": collections.OrderedDict()}
+    dzialy: dict = {"IV": {}, "V": {}}
     ost, ktora = None, None
     with pdfplumber.open(SRC / plik) as pdf:
         for nr, pg in enumerate(pdf.pages, 1):
@@ -129,13 +158,16 @@ def sekcje(plik: str = "pkd2025.pdf") -> tuple[dict, dict]:
                         continue
                     if not (KOD.fullmatch(z) and KOD.fullmatch(do)):
                         ost = None  # sekcja, dział albo kod bez powiązania
+                        if re.fullmatch(r"\d\d", z) and re.fullmatch(r"\d\d", do):
+                            w = dzialy[ktora].setdefault(z, {"do": [], "ile": ile, "nz": nz.replace("\n", " ")})
+                            w["do"].append(do)
                         if KOD.search(z) or KOD.search(do):
                             print(f"UWAGA strona {nr}: niepełny wiersz {z!r} {do!r}")
                         continue
                     if (z, do) in baza:
                         raise SystemExit(f"strona {nr}: powtórzone powiązanie {z} {do}")
                     ost = baza[z, do] = {"zak": zak, "ile": ile, "dom": dom, "nz": nz, "str": nr}
-    return kier["IV"], kier["V"]
+    return kier["IV"], kier["V"], dzialy["IV"], dzialy["V"]
 
 
 def klucze() -> dict:
@@ -166,10 +198,14 @@ def zakres(t: str) -> list[list]:
 
 def wyciagnij() -> dict:
     """Odczyt PDF-ów trwa kilka minut, więc wynik surowy jest odkładany obok nich."""
+    iv, v, dz07, dz25 = sekcje()
     return {
         "k07": wyjasnienia("pkd2007.pdf", "Wyjaśnienia PKD-2007"),
         "k25": wyjasnienia("pkd2025.pdf", "Wyjaśnienia do PKD 2025"),
-        **{nazwa: [[z, d, w] for (z, d), w in s.items()] for nazwa, s in zip(("iv", "v"), sekcje())},
+        "s07": schemat("schemat2007.pdf", "Schemat klasyfikacji"),
+        "s25": schemat("pkd2025.pdf", "Struktura klasyfikacji"),
+        **{nazwa: [[z, d, w] for (z, d), w in s.items()] for nazwa, s in (("iv", iv), ("v", v))},
+        "dz07": dz07, "dz25": dz25,
         "klucze": list(klucze().values()),
     }
 
@@ -182,6 +218,16 @@ def przejscia(wiersze: list) -> dict:
     for lista in wyn.values():
         lista.sort(key=lambda c: (-c[1], c[0]))
     return dict(sorted(wyn.items()))
+
+
+def poziomy(schemat: dict, kody: dict, poprawki: dict) -> dict:
+    """Nazwy działów, grup i tych klas, które mają więcej niż jedną podklasę."""
+    wyn = {}
+    for k, n in sorted({**schemat, **poprawki}.items()):
+        if len(k) == 7 or len(k) == 5 and sum(x.startswith(k) for x in kody) == 1:
+            continue
+        wyn[k] = n[0] + n[1:].lower() if n.isupper() else n  # schemat 2007 ma działy wielkimi literami
+    return wyn
 
 
 def main() -> None:
@@ -203,6 +249,7 @@ def zloz(surowe: dict) -> None:
             p[1] = p[1].replace(odw["z"], nowy)
     wynik = {
         "k07": dict(sorted(k07.items())), "k25": dict(sorted(k25.items())),
+        "n07": poziomy(surowe["s07"], k07, popr["nazwy07"]), "n25": poziomy(surowe["s25"], k25, {}),
         "p07": przejscia(surowe["iv"]), "p25": przejscia(surowe["v"]),
         "uwagi25": popr["uwagi25"],
     }

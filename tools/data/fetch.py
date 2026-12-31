@@ -13,6 +13,7 @@ PLIKI = {
     "pkd2025.pdf": "https://klasyfikacje.stat.gov.pl/static/pkd_25/pdf/KlasyfikacjaPKD2025.pdf",
     "klucze.pdf": "https://bip.stat.gov.pl/download/gfx/bip/pl/defaultstronaopisowa/1843/1/1/klucze_powiazan_pkd_2007_pkd_2025_-01.2025.pdf",
     "pkd2007.pdf": "https://klasyfikacje.stat.gov.pl/static/pkd_07/pdf/3_PKD-2007-wyjasnienia-tekst_ujednolicony_zm2017.pdf",
+    "schemat2007.pdf": "https://klasyfikacje.stat.gov.pl/static/pkd_07/pdf/2_PKD-2007-schemat-tekst_ujednolicony_zm2017.pdf",
 }
 
 
