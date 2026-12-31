@@ -2,6 +2,16 @@
 
 Program zamienia kody PKD 2007 na PKD 2025 i odwrotnie, z opisami GUS. Działa bez internetu.
 
+## [⬇ Pobierz na Windows](https://github.com/Staszekpliszko/zmieniarka-pkd/releases/download/v1.1.0/ZmieniarkaPKD-1.1.0.exe)
+
+Kliknij pobrany plik dwa razy. Nic się nie instaluje, pierwsze uruchomienie trwa kilka sekund.
+
+## [⬇ Pobierz na Maca](https://github.com/Staszekpliszko/zmieniarka-pkd/releases/download/v1.1.0/ZmieniarkaPKD-1.1.0-mac.dmg)
+
+Otwórz pobrany plik i przeciągnij program do Aplikacji. Potrzebny jest macOS 13 lub nowszy.
+
+## Co potrafi
+
 - Wpisz kod (`62.01.Z`, `6201`), dział (`59`), grupę (`63.1`) albo słowo z nazwy.
 - Wklej listę z odpisu KRS, a dostaniesz tabelę „stary → nowy” do skopiowania.
 
