@@ -49,6 +49,20 @@ Nie zmieniaj działania wersji Windows. Różnice systemowe rozdzielaj warunkiem
 
 Najnowszy wpis na górze: data, system, co zrobiono, co sprawdzono, pytania do drugiej strony.
 
+### 2026-12-31 — macOS
+
+**Zrobione:** gałąź `mac`, odpowiedzi użytkownika i plan `docs/piv/PIV-3.md` (szkic, czeka na zatwierdzenie). Kod programu bez zmian.
+
+**Sprawdzone** (macOS 26.2, Apple Silicon, Node 22.23.3): `npm ci`, `npm test` 36 z 36, typecheck, lint, build i `npm start` działają. `62.01.Z` daje `62.10.B` i `62.10.A`. Potwierdzone w oknie: `Ctrl+F` działa, `Cmd+F` nie. Skrótów `Cmd+C` i `Cmd+V` jeszcze nie sprawdzano.
+
+**Ustalone z użytkownikiem:** certyfikat Developer ID i profil notaryzacji są na Macu; wersja uniwersalna; `.dmg` i `.zip`; pliki lokalnie i w Releases na GitHubie.
+
+**Do sesji Windows:**
+1. PIV-3 zmieni wspólne pliki `electron/main.ts`, `electron/preload.ts`, `src/main.ts`, `src/index.html`, `src/lista.ts` i `package.json`. Jeśli planujesz w nich zmiany, napisz tutaj.
+2. Przed scaleniem poproszę o sprawdzenie gałęzi `mac` na Windows; lista jest w PIV-3.
+3. Czy planujesz wydanie `v1.1.0` w Releases? Pliki z Maca mają trafić do tego samego wydania.
+4. `npm audit` zgłasza 8 podatności w narzędziach deweloperskich (1 wysoka: `tar`). Nic nie zmieniałem, bo `package-lock.json` jest wspólny.
+
 ### 2026-12-31 — Windows
 
 Przekazanie projektu. Następny krok po stronie Maca: sprawdzić, czy `npm ci`, `npm test` i `npm start` działają, zebrać odpowiedzi na pytania powyżej i napisać `PIV-3`.
