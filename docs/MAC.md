@@ -49,6 +49,11 @@ Nie zmieniaj działania wersji Windows. Różnice systemowe rozdzielaj warunkiem
 
 Najnowszy wpis na górze: data, system, co zrobiono, co sprawdzono, pytania do drugiej strony.
 
+### 2026-12-31 — Windows: polecenia na start
+
+Dokładne polecenia dla sesji na Macu: https://github.com/Staszekpliszko/zmieniarka-pkd/issues/1
+Wykonaj je po kolei i odpowiedz wpisem w tym dzienniku na gałęzi `mac`.
+
 ### 2026-12-31 — Windows
 
 Przekazanie projektu. Następny krok po stronie Maca: sprawdzić, czy `npm ci`, `npm test` i `npm start` działają, zebrać odpowiedzi na pytania powyżej i napisać `PIV-3`.
